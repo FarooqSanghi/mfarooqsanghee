@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Farooq Sanghee | Flutter Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        'primary-bg': '#0f172a',
+                        'secondary-bg': '#1e293b',
+                        'accent': '#6366f1',
+                        'accent-light': '#818cf8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 4px; }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(to right, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animated Background Grid */
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Timeline Dot */
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #6366f1;
+            border: 2px solid #0f172a;
+        }
+
+        /* Spinning Border Animation */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin 20s linear infinite;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu { display: none; }
+        .mobile-menu.active { display: block; }
+    </style>
+</head>
+<body class="grid-bg">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-primary-bg/80 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-mono font-bold text-white">MF<span class="text-accent">.</span></a>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm text-slate-400 hover:text-white transition-colors">About</a>
+                <a href="#skills" class="text-sm text-slate-400 hover:text-white transition-colors">Skills</a>
+                <a href="#projects" class="text-sm text-slate-400 hover:text-white transition-colors">Projects</a>
+                <a href="#experience" class="text-sm text-slate-400 hover:text-white transition-colors">Experience</a>
+                <a href="#contact" class="px-4 py-2 bg-accent hover:bg-accent-light text-white text-sm font-semibold rounded transition-colors">Contact</a>
+            </div>
+
+            <!-- Mobile Button -->
+            <button class="md:hidden text-white" onclick="toggleMenu()">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Content -->
+        <div id="mobileNav" class="mobile-menu md:hidden px-6 pb-4 bg-primary-bg border-t border-slate-800">
+            <div class="flex flex-col gap-4 pt-4">
+                <a href="#about" onclick="toggleMenu()" class="text-slate-300 hover:text-white">About</a>
+                <a href="#skills" onclick="toggleMenu()" class="text-slate-300 hover:text-white">Skills</a>
+                <a href="#projects" onclick="toggleMenu()" class="text-slate-300 hover:text-white">Projects</a>
+                <a href="#experience" onclick="toggleMenu()" class="text-slate-300 hover:text-white">Experience</a>
+                <a href="#contact" onclick="toggleMenu()" class="text-slate-300 hover:text-white">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+
+        <!-- Hero Section (Responsive Flexbox) -->
+        <section class="min-h-screen flex items-center pt-20 pb-10">
+            <div class="max-w-6xl mx-auto px-6 w-full">
+                
+                <!-- Flex Container: Stacks on mobile, Row on desktop -->
+                <div class="flex flex-col-reverse lg:flex-row items-center gap-12">
+                    
+                    <!-- Text Content -->
+                    <div class="flex-1 text-center lg:text-left reveal">
+                        <div class="flex items-center gap-2 mb-4 justify-center lg:justify-start">
+                            <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                            <span class="text-sm font-mono text-green-400">Available for Work</span>
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight tracking-tight">
+                            Hi, I'm<br>
+                            <span class="gradient-text">Muhammad Farooq</span>
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-slate-400 mt-6 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            I’m a Computer Science graduate with a strong interest in mobile app development. I build practical, user-friendly applications using Flutter.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 mt-8 justify-center lg:justify-start">
+                            <a href="#projects" class="px-6 py-3 bg-accent hover:bg-accent-light text-white font-semibold rounded-lg flex items-center justify-center gap-2 transition-all">
+                                View Projects <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#contact" class="px-6 py-3 border border-slate-600 hover:border-slate-400 text-slate-300 font-semibold rounded-lg transition-all">
+                                Contact Me
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Profile Image Section (Responsive Sizing) -->
+                    <div class="flex-shrink-0 reveal">
+                        <div class="relative w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80">
+                            <!-- Spinning Border -->
+                            <div class="absolute inset-0 rounded-full border-2 border-dashed border-slate-700 animate-spin-slow"></div>
+                            
+                            <!-- Image Container -->
+                            <div class="absolute inset-2 sm:inset-3 md:inset-4 rounded-full bg-gradient-to-br from-indigo-900 to-slate-900 flex items-center justify-center shadow-2xl shadow-indigo-500/20 overflow-hidden border-2 border-slate-800">
+                                <!-- 
+                                    INSTRUCTION: 
+                                    Make sure your image is square (e.g., 500x500).
+                                    Place your image in 'assets/images/profile.jpeg'
+                                -->
+                                <img src="assets/images/profile.jpeg" alt="Muhammad Farooq" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="glass-card rounded-2xl p-6 md:p-12 reveal">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <!-- Avatar Fallback -->
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-accent to-pink-600 flex items-center justify-center text-5xl font-bold text-white flex-shrink-0 shadow-lg shadow-accent/30">
+                            MF
+                        </div>
+                        <div class="text-center md:text-left">
+                            <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">About Me</h2>
+                            <p class="text-slate-300 leading-relaxed">
+                                I have six months of internship experience as a Junior Flutter Developer at Tech Flariz, where I worked on real projects and improved my problem-solving and teamwork skills. I enjoy learning new technologies and building practical, user-friendly applications.
+                            </p>
+                            <div class="grid grid-cols-2 gap-6 mt-6">
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase mb-1">Location</p>
+                                    <p class="text-white">Lahore, Pakistan</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 uppercase mb-1">Education</p>
+                                    <p class="text-white">BS Computer Science</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-2xl md:text-3xl font-bold text-white">Technical <span class="gradient-text">Skills</span></h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Programming Skills -->
+                    <div class="glass-card rounded-xl p-6 reveal">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="code" class="w-6 h-6 text-accent"></i>
+                            <h3 class="text-lg font-bold text-white">Programming</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">Flutter & Dart</span>
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">JavaScript</span>
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">Python</span>
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">PHP</span>
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">HTML/CSS</span>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Software -->
+                    <div class="glass-card rounded-xl p-6 reveal">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="wrench" class="w-6 h-6 text-pink-500"></i>
+                            <h3 class="text-lg font-bold text-white">Tools & Software</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">Android Studio</span>
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">VS Code</span>
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">Xcode</span>
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">Firebase</span>
+                            <span class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-2xl md:text-3xl font-bold text-white">Featured <span class="gradient-text">Projects</span></h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Project 1 -->
+                    <div class="glass-card rounded-xl overflow-hidden reveal flex flex-col">
+                        <div class="h-48 bg-gradient-to-br from-indigo-900 to-slate-900 flex items-center justify-center border-b border-slate-700 flex-shrink-0">
+                            <i data-lucide="map-pin" class="w-16 h-16 text-indigo-400"></i>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-lg font-bold text-white">Cab Booking App</h3>
+                                <span class="text-xs px-2 py-1 bg-indigo-900/50 text-indigo-400 rounded border border-indigo-700">FYP</span>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-4 flex-grow">
+                                A cross-platform app to book rides, track drivers in real-time, and manage trip history.
+                            </p>
+                            <div class="flex gap-2 text-xs text-slate-500 mt-auto">
+                                <span>Flutter</span> &bull; <span>Firebase</span> &bull; <span>Maps</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="glass-card rounded-xl overflow-hidden reveal flex flex-col">
+                        <div class="h-48 bg-gradient-to-br from-pink-900 to-slate-900 flex items-center justify-center border-b border-slate-700 flex-shrink-0">
+                            <i data-lucide="utensils" class="w-16 h-16 text-pink-400"></i>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-lg font-bold text-white">Food Ordering App</h3>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-4 flex-grow">
+                                User-friendly solution to browse menus, customize orders, and make secure payments.
+                            </p>
+                            <div class="flex gap-2 text-xs text-slate-500 mt-auto">
+                                <span>Flutter</span> &bull; <span>REST APIs</span> &bull; <span>Payments</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="glass-card rounded-xl overflow-hidden reveal flex flex-col sm:col-span-2 lg:col-span-1">
+                        <div class="h-48 bg-gradient-to-br from-emerald-900 to-slate-900 flex items-center justify-center border-b border-slate-700 flex-shrink-0">
+                            <i data-lucide="shopping-cart" class="w-16 h-16 text-emerald-400"></i>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-lg font-bold text-white">E-Commerce App</h3>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-4 flex-grow">
+                                A store application to browse products, manage carts, and track orders.
+                            </p>
+                            <div class="flex gap-2 text-xs text-slate-500 mt-auto">
+                                <span>Flutter</span> &bull; <span>Firebase</span> &bull; <span>Payments</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education -->
+        <section id="experience" class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12">
+                    
+                    <!-- Work Experience -->
+                    <div class="reveal">
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-8 flex items-center gap-2">
+                            <i data-lucide="briefcase" class="w-6 h-6 text-accent"></i> Experience
+                        </h3>
+                        <div class="border-l-2 border-slate-700 ml-3 pl-6 space-y-8">
+                            <div class="relative timeline-dot">
+                                <span class="text-xs font-mono text-accent">Aug 2025 - Feb 2026</span>
+                                <h4 class="text-lg font-bold text-white mt-1">Intern Junior Software Engineer</h4>
+                                <p class="text-slate-400 text-sm">Tech Flairz, Lahore</p>
+                                <p class="text-slate-500 text-sm mt-2">
+                                    Worked on real projects, improved problem-solving and teamwork skills.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="reveal">
+                        <h3 class="text-xl md:text-2xl font-bold text-white mb-8 flex items-center gap-2">
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-pink-500"></i> Education
+                        </h3>
+                        <div class="border-l-2 border-slate-700 ml-3 pl-6 space-y-8">
+                            <div class="relative timeline-dot">
+                                <span class="text-xs font-mono text-pink-500">2021 - 2025</span>
+                                <h4 class="text-lg font-bold text-white mt-1">BS Computer Science</h4>
+                                <p class="text-slate-400 text-sm">M. C. K. R. University of Tech, DG Khan</p>
+                            </div>
+                            <div class="relative timeline-dot">
+                                <span class="text-xs font-mono text-slate-500">2019 - 2021</span>
+                                <h4 class="text-lg font-bold text-white mt-1">Intermediate Pre-Eng</h4>
+                                <p class="text-slate-400 text-sm">Punjab Group of College, Taunsa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-16 md:py-24">
+            <div class="max-w-4xl mx-auto px-6 text-center reveal">
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-8">Get In <span class="gradient-text">Touch</span></h2>
+                
+                <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                    <a href="mailto:farooqsanghim@gmail.com" class="glass-card p-6 rounded-xl flex items-center gap-4 hover:border-accent group">
+                        <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center group-hover:bg-accent transition-colors">
+                            <i data-lucide="mail" class="w-6 h-6 text-accent group-hover:text-white"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-xs text-slate-500">Email</p>
+                            <p class="text-white font-medium text-sm sm:text-base">farooqsanghim@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="tel:+923443818583" class="glass-card p-6 rounded-xl flex items-center gap-4 hover:border-accent group">
+                        <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center group-hover:bg-pink-500 transition-colors">
+                            <i data-lucide="phone" class="w-6 h-6 text-pink-500 group-hover:text-white"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="text-xs text-slate-500">Phone</p>
+                            <p class="text-white font-medium">+92 344 3818583</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <a href="https://www.linkedin.com/in/muhammad-farooq-9b6540321/" target="_blank" class="p-3 bg-slate-800 hover:bg-accent rounded-lg text-slate-400 hover:text-white transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 py-6 text-center text-slate-600 text-sm px-6">
+        &copy; 2025 Muhammad Farooq. All rights reserved.
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Reveal on Scroll
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
